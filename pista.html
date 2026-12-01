@@ -24,8 +24,12 @@ a{color:#e6ddc4}
 .f label span{color:#8a8270;letter-spacing:.08em}
 .f input{box-sizing:border-box;width:100%;min-height:50px;padding:12px 14px;border:2px solid #3a3a2a;border-radius:6px;background:#132311;color:#efe6d3;font:16px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif}
 .f input:focus{outline:none;border-color:#c78413}
-.aceite{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
-.aceite input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#ad4d21}
+.aceite{display:flex;gap:14px;align-items:flex-start;padding:16px;border:2px solid #ad4d21;border-radius:6px;background:rgba(173,77,33,.14);font-size:15px;line-height:1.45;color:#e6ddc4;cursor:pointer}
+.aceite input{flex:none;width:26px;height:26px;margin:0;accent-color:#ad4d21}
+.aceite b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c78413}
+.zap label{font-size:14px;color:#e6ddc4}
+.zap input{min-height:58px;border-color:#c78413;font-size:20px;letter-spacing:.02em}
+.zap small{font-size:13px;color:#c78413}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:6px;background:#ad4d21;color:#0c180a;font-family:"Tusker Grotesk",Impact,sans-serif;font-size:24px;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .btn:hover{filter:brightness(1.08)}
 .btn[disabled]{opacity:.6;cursor:wait}
@@ -55,9 +59,10 @@ a{color:#e6ddc4}
       <label for="nome">Nome <span>/ Nombre</span></label>
       <input id="nome" name="nome" autocomplete="name" required maxlength="80">
     </div>
-    <div class="f">
+    <div class="f zap">
       <label for="whatsapp">WhatsApp <span>com DDD / con código de país</span></label>
-      <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(41) 99999-9999 ou +58 412...">
+      <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(41) 99999-9999" aria-describedby="zap-dica">
+      <small id="zap-dica">É por esse número que você entra no grupo. De fora do Brasil? Use + e o código do país. / ¿Fuera de Brasil? Usa + y el código del país.</small>
     </div>
     <div class="f">
       <label for="instagram">Instagram <span>opcional</span></label>
@@ -65,11 +70,12 @@ a{color:#e6ddc4}
     </div>
     <div class="hp" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
     <label class="aceite" for="aceite">
-      <input id="aceite" type="checkbox" required>
-      <span id="texto-aceite">Aceito entrar no grupo LA PISTA e receber pelo WhatsApp avisos das festas e sets do MAZIK. Posso sair quando quiser. <span lang="es" style="color: #8a8270">Acepto entrar al grupo LA PISTA y recibir por WhatsApp avisos de fiestas y sets de MAZIK. Puedo salir cuando quiera.</span></span>
+      <input id="aceite" type="checkbox">
+      <span><b>Avisos no WhatsApp</b><span id="texto-aceite">Quero receber pelo WhatsApp avisos das festas e sets do MAZIK. Posso sair quando quiser. <span lang="es" style="color: #b5aa90">Quiero recibir por WhatsApp avisos de fiestas y sets de MAZIK. Puedo salir cuando quiera.</span></span></span>
     </label>
     <p id="erro" role="alert"></p>
     <button id="enviar" class="btn" type="submit">Quero entrar</button>
+    <p style="margin: -6px 0 0; font-size: 13px; line-height: 1.45">Ao enviar, você pede para entrar no grupo LA PISTA. <span lang="es" style="color: #8a8270">Al enviar, pides entrar al grupo LA PISTA.</span></p>
     <p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: #8a8270">Seu número fica só com o MAZIK e serve só para esse grupo. Para apagar seus dados, escreva para <a href="mailto:contato@mazik.com.br">contato@mazik.com.br</a>.</p>
   </form>
 
@@ -92,11 +98,10 @@ a{color:#e6ddc4}
     var nome = f.nome.value.trim(), zap = f.whatsapp.value.trim();
     if (nome.length < 2) { erro.textContent = "Escreve seu nome. / Escribe tu nombre."; f.nome.focus(); return; }
     if (zap.replace(/\D/g, "").length < 10) { erro.textContent = "Confere o WhatsApp com DDD. / Revisa tu WhatsApp."; f.whatsapp.focus(); return; }
-    if (!f.aceite.checked) { erro.textContent = "Marca a caixa de autorização para entrar. / Marca la casilla."; f.aceite.focus(); return; }
     btn.disabled = true; btn.textContent = "Enviando...";
     try {
       var r = await fetch("/api/pista", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
-        nome: nome, whatsapp: zap, instagram: f.instagram.value, site: f.site.value, aceite: true,
+        nome: nome, whatsapp: zap, instagram: f.instagram.value, site: f.site.value, aceite: f.aceite.checked,
         texto_aceite: document.getElementById("texto-aceite").textContent.replace(/\s+/g, " ").trim(),
         q: location.search || "", origem: document.referrer ? new URL(document.referrer).hostname : "" }) });
       var j = await r.json().catch(function () { return {}; });
