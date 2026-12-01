@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LA PISTA | o grupo de WhatsApp do MAZIK</title>
+<meta name="description" content="Entre na LA PISTA, o grupo de WhatsApp do MAZIK: avisos das próximas festas e sets em Curitiba.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LA PISTA | o grupo de WhatsApp do MAZIK">
+<meta property="og:description" content="Avisos das próximas festas e sets do MAZIK, direto no seu WhatsApp.">
+<meta property="og:url" content="https://mazik.com.br/pista">
+<meta property="og:image" content="https://mazik.com.br/assets/og-image.png">
+<link rel="canonical" href="https://mazik.com.br/pista">
+<link rel="icon" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0c180a">
+<style>
+@font-face{font-family:"Tusker Grotesk";src:url("/assets/fonts/tusker-grotesk-5700-bold.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+html,body{margin:0;background:#0c180a}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#b5aa90;-webkit-font-smoothing:antialiased}
+a{color:#e6ddc4}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c78413}
+.f label span{color:#8a8270;letter-spacing:.08em}
+.f input{box-sizing:border-box;width:100%;min-height:50px;padding:12px 14px;border:2px solid #3a3a2a;border-radius:6px;background:#132311;color:#efe6d3;font:16px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.f input:focus{outline:none;border-color:#c78413}
+.aceite{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
+.aceite input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#ad4d21}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:6px;background:#ad4d21;color:#0c180a;font-family:"Tusker Grotesk",Impact,sans-serif;font-size:24px;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#erro{min-height:20px;margin:0;font-size:14px;color:#e98a5f}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div style="width: 100%; max-width: 430px; margin: 0 auto; min-height: 100vh; box-sizing: border-box; position: relative; overflow: hidden; background: #0c180a; display: flex; flex-direction: column">
+
+  <div style="position: relative; width: 100%; height: 240px; overflow: hidden; background: #ad4d21">
+    <img src="/assets/qr/hero.jpg" alt="Ilustração do personagem MAZIK" style="position: absolute; top: 0; left: 0; width: 100%; height: 240px; object-fit: cover; object-position: 50% 30%">
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(to bottom, rgba(12,24,10,0), #0c180a)"></div>
+    <img src="/assets/qr/mazik-tag.svg" alt="MAZIK" style="position: absolute; left: 24px; bottom: 6px; width: 170px; height: auto">
+  </div>
+
+  <div style="box-sizing: border-box; padding: 12px 28px 0 28px">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #c78413">Grupo de WhatsApp</div>
+    <h1 style="margin: 6px 0 0; font-family: 'Tusker Grotesk', Impact, sans-serif; font-weight: 700; font-size: 64px; line-height: 0.9; letter-spacing: 0.01em; text-transform: uppercase; color: #e6ddc4">LA PISTA</h1>
+    <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.45">Avisos das próximas festas e sets do MAZIK, direto no seu WhatsApp.</p>
+    <p lang="es" style="margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: #8a8270">Avisos de las próximas fiestas y sets de MAZIK, directo en tu WhatsApp.</p>
+  </div>
+
+  <form id="form" novalidate style="box-sizing: border-box; padding: 24px 28px 0 28px; display: flex; flex-direction: column; gap: 18px">
+    <div class="f">
+      <label for="nome">Nome <span>/ Nombre</span></label>
+      <input id="nome" name="nome" autocomplete="name" required maxlength="80">
+    </div>
+    <div class="f">
+      <label for="whatsapp">WhatsApp <span>com DDD / con código de país</span></label>
+      <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(41) 99999-9999 ou +58 412...">
+    </div>
+    <div class="f">
+      <label for="instagram">Instagram <span>opcional</span></label>
+      <input id="instagram" name="instagram" autocomplete="off" autocapitalize="none" placeholder="@seu.perfil" maxlength="41">
+    </div>
+    <div class="hp" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+    <label class="aceite" for="aceite">
+      <input id="aceite" type="checkbox" required>
+      <span id="texto-aceite">Aceito entrar no grupo LA PISTA e receber pelo WhatsApp avisos das festas e sets do MAZIK. Posso sair quando quiser. <span lang="es" style="color: #8a8270">Acepto entrar al grupo LA PISTA y recibir por WhatsApp avisos de fiestas y sets de MAZIK. Puedo salir cuando quiera.</span></span>
+    </label>
+    <p id="erro" role="alert"></p>
+    <button id="enviar" class="btn" type="submit">Quero entrar</button>
+    <p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: #8a8270">Seu número fica só com o MAZIK e serve só para esse grupo. Para apagar seus dados, escreva para <a href="mailto:contato@mazik.com.br">contato@mazik.com.br</a>.</p>
+  </form>
+
+  <div id="ok" hidden style="box-sizing: border-box; padding: 28px 28px 0 28px; display: flex; flex-direction: column; gap: 14px">
+    <div style="font-family: 'Tusker Grotesk', Impact, sans-serif; font-size: 44px; line-height: 0.95; text-transform: uppercase; color: #e6ddc4" id="ok-titulo">Pronto!</div>
+    <p id="ok-texto" style="margin: 0; font-size: 16px; line-height: 1.45">Você vai receber o convite do grupo no seu WhatsApp. <span lang="es" style="color: #8a8270">Te llega la invitación por WhatsApp.</span></p>
+    <a id="ok-grupo" class="btn" hidden href="#" target="_blank" rel="noopener">Entrar no grupo agora</a>
+    <p style="margin: 6px 0 0; font-size: 14px">Enquanto isso: <a href="https://instagram.com/mazik.dj" target="_blank" rel="noopener">@mazik.dj</a> no Instagram.</p>
+  </div>
+
+  <div style="flex-grow: 1; min-height: 40px"></div>
+  <div style="box-sizing: border-box; padding: 0 28px 28px; font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #c78413">Bienvenidos a la pista</div>
+</div>
+<script>
+(function () {
+  var f = document.getElementById("form"), erro = document.getElementById("erro"), btn = document.getElementById("enviar");
+  f.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    erro.textContent = "";
+    var nome = f.nome.value.trim(), zap = f.whatsapp.value.trim();
+    if (nome.length < 2) { erro.textContent = "Escreve seu nome. / Escribe tu nombre."; f.nome.focus(); return; }
+    if (zap.replace(/\D/g, "").length < 10) { erro.textContent = "Confere o WhatsApp com DDD. / Revisa tu WhatsApp."; f.whatsapp.focus(); return; }
+    if (!f.aceite.checked) { erro.textContent = "Marca a caixa de autorização para entrar. / Marca la casilla."; f.aceite.focus(); return; }
+    btn.disabled = true; btn.textContent = "Enviando...";
+    try {
+      var r = await fetch("/api/pista", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+        nome: nome, whatsapp: zap, instagram: f.instagram.value, site: f.site.value, aceite: true,
+        texto_aceite: document.getElementById("texto-aceite").textContent.replace(/\s+/g, " ").trim(),
+        q: location.search || "", origem: document.referrer ? new URL(document.referrer).hostname : "" }) });
+      var j = await r.json().catch(function () { return {}; });
+      if (!r.ok || !j.ok) throw new Error(j.error || "Não deu certo agora. Tenta de novo em instantes.");
+      f.hidden = true;
+      var ok = document.getElementById("ok");
+      document.getElementById("ok-titulo").textContent = "Pronto, " + nome.split(" ")[0] + "!";
+      if (j.grupo) {
+        var g = document.getElementById("ok-grupo"); g.href = j.grupo; g.hidden = false;
+        document.getElementById("ok-texto").textContent = "Agora é só entrar no grupo. / Ahora entra al grupo.";
+      }
+      ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      erro.textContent = err.message; btn.disabled = false; btn.textContent = "Quero entrar";
+    }
+  });
+})();
+</script>
+<script>(function(){function s(t,x){try{var d=JSON.stringify({t:t,x:x||"",p:location.pathname,r:document.referrer||"",q:location.search||""});if(navigator.sendBeacon)navigator.sendBeacon("/api/evento",new Blob([d],{type:"application/json"}));else fetch("/api/evento",{method:"POST",body:d,keepalive:true,headers:{"content-type":"application/json"}});}catch(e){}}var k="mzk-v";try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");s("visita");}}catch(e){s("visita");}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a,button");if(!a)return;var h=a.getAttribute("href")||"";if(/instagram|tiktok/.test(h))s("social",h.replace(/^https?:\/\//,"").split("/")[0]);},true);})();</script>
+</body>
+</html>
