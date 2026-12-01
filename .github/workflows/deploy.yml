@@ -23,4 +23,6 @@ jobs:
       - name: Montar a pasta do site (com worker e /oi)
         run: node scripts/build-dist.mjs
       - name: Publicar no Cloudflare Pages
-        run: npx --yes wrangler@4 pages deploy dist --project-name=mazik --branch=main --commit-hash=${{ github.sha }} --commit-message="${{ github.event.head_commit.message || 'deploy manual' }}" --commit-dirty=true
+        env:
+          MSG: ${{ github.event.head_commit.message || 'deploy manual' }}
+        run: npx --yes wrangler@4 pages deploy dist --project-name=mazik --branch=main --commit-hash=${{ github.sha }} --commit-message="$(printf '%s' "$MSG" | head -n 1 | cut -c1-200)" --commit-dirty=true
